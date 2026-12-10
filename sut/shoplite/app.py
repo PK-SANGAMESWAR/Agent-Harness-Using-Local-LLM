@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
-from sut.shoplite import store
+from sut.shoplite import bugs, store
 from sut.shoplite.routes import admin, auth, cart, catalogue, checkout, profile
 from sut.shoplite.web import HERE, LoginRequired, login_redirect, render
 
@@ -23,6 +23,7 @@ def create_app(db_path: Path, profile: str = "none") -> FastAPI:
     app = FastAPI(title="ShopLite", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.db_path = Path(db_path)
     app.state.profile = profile
+    app.state.bugs = bugs.ActiveBugs(bugs.parse_profile(profile))
     app.add_middleware(SessionMiddleware, secret_key="shoplite-local-only", same_site="lax")
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
     app.add_exception_handler(LoginRequired, lambda _req, exc: login_redirect(exc))

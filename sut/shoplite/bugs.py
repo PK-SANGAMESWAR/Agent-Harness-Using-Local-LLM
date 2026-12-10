@@ -1,0 +1,79 @@
+"""Seeded bug toggles: eval ground truth. Never expose ids or this registry to agents.
+
+Code sites branch on `active_bugs(request).on("bNN")`; the correct path is the default.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Mapping
+from pathlib import Path
+from typing import Literal
+
+import yaml
+from fastapi import Request
+from pydantic import BaseModel, ConfigDict
+
+PROFILES_PATH = Path(__file__).resolve().parent / "profiles.yaml"
+
+Category = Literal[
+    "functional", "validation", "persistence", "error_handling", "ui_state",
+    "race", "auth", "a11y", "visual", "performance",
+]  # fmt: skip
+
+
+class Bug(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    id: str
+    category: Category
+    description: str  # user-visible symptom, one sentence
+    steps_to_reach: int  # UI steps from a logged-in start
+    needs_browser: bool = False
+
+
+def _bugs(*items: Bug) -> dict[str, Bug]:
+    return {b.id: b for b in items}
+
+
+# Filled one toggle at a time (add-bug-toggle skill).
+BUGS: dict[str, Bug] = _bugs()
+
+
+def load_profiles(path: Path = PROFILES_PATH) -> dict[str, list[str]]:
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return {name: list(ids or []) for name, ids in data.items()}
+
+
+def parse_profile(
+    raw: str,
+    registry: Mapping[str, Bug] | None = None,
+    profiles: Mapping[str, Iterable[str]] | None = None,
+) -> frozenset[str]:
+    """`none` | `all` | a named profile (v1, v2) | comma-separated ids. Unknown ids raise."""
+    registry = BUGS if registry is None else registry
+    profiles = load_profiles() if profiles is None else profiles
+    text = raw.strip().lower()
+    if text in ("", "none"):
+        return frozenset()
+    if text == "all":
+        return frozenset(registry)
+    ids = profiles[text] if text in profiles else [p.strip() for p in text.split(",")]
+    unknown = sorted(set(ids) - set(registry))
+    if unknown:
+        raise ValueError(f"unknown bug ids in BUG_PROFILE: {', '.join(unknown)}")
+    return frozenset(ids)
+
+
+class ActiveBugs:
+    def __init__(self, active: frozenset[str], registry: Mapping[str, Bug] | None = None):
+        self._active = active
+        self._registry = BUGS if registry is None else registry
+
+    def on(self, bug_id: str) -> bool:
+        if bug_id not in self._registry:
+            raise KeyError(f"unregistered bug id {bug_id!r}")
+        return bug_id in self._active
+
+
+def active_bugs(request: Request) -> ActiveBugs:
+    return request.app.state.bugs

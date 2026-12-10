@@ -36,7 +36,7 @@ Each phase ends with an exit check. Don't start the next phase until it passes.
 - [x] 0.10 shoplite profile: view, edit name and email, change password; tests for persistence and validation
 - [x] 0.11 shoplite admin: product CRUD, admin only; tests for access control and CRUD
 - [x] 0.12 shoplite testids: `data-testid` on key elements in about half the pages; test that asserts the split
-- [ ] 0.13 bug registry: `bugs.py` (`BUGS`, `on()`, `BUG_PROFILE` parsing), `profiles.yaml` (none, v1, v2, all), `scripts/seed_eval_bugs.py`; tests for parsing, unknown ids rejected, and seeded row count
+- [x] 0.13 bug registry: `bugs.py` (`BUGS`, `on()`, `BUG_PROFILE` parsing), `profiles.yaml` (none, v1, v2, all), `scripts/seed_eval_bugs.py`; tests for parsing, unknown ids rejected, and seeded row count
 - [ ] 0.14 toggles b01–b05 (auth)
 - [ ] 0.15 toggles b06–b11 (catalogue and search)
 - [ ] 0.16 toggles b12–b17 (cart, including a race)

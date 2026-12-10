@@ -11,6 +11,7 @@ from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from sut.shoplite import store
+from sut.shoplite.bugs import active_bugs
 
 HERE = Path(__file__).resolve().parent
 templates = Jinja2Templates(directory=HERE / "templates")
@@ -40,6 +41,8 @@ def current_user(request: Request) -> dict[str, Any] | None:
 def cart_count(request: Request, user: dict[str, Any] | None) -> int:
     if user is None:
         return 0
+    if active_bugs(request).on("b17") and "cart_count" in request.session:
+        return request.session["cart_count"]
     with store.connect(db_path(request)) as conn:
         row = conn.execute(
             "SELECT COALESCE(SUM(quantity), 0) FROM cart_items WHERE user_id = ?", (user["id"],)

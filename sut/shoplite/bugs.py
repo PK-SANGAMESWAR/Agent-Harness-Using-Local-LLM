@@ -61,6 +61,19 @@ BUGS: dict[str, Bug] = _bugs(
         description="The quantity field on the product page has no accessible label."),
     Bug(id="b11", category="ui_state", steps_to_reach=2, needs_browser=True,
         description="Changing the quantity on a product page disables 'Add to cart' for valid quantities."),
+    # cart
+    Bug(id="b12", category="functional", steps_to_reach=3,
+        description="Cart total adds unit prices and ignores line quantities."),
+    Bug(id="b13", category="persistence", steps_to_reach=3,
+        description="Updating a cart quantity to 10 or more is silently not saved."),
+    Bug(id="b14", category="validation", steps_to_reach=3,
+        description="Updating a cart quantity accepts more than the available stock."),
+    Bug(id="b15", category="persistence", steps_to_reach=3,
+        description="Removing one product from the cart empties the whole cart."),
+    Bug(id="b16", category="error_handling", steps_to_reach=3,
+        description="Updating a cart quantity to a very large number returns a server error."),
+    Bug(id="b17", category="ui_state", steps_to_reach=3,
+        description="The cart count in the header does not go down after removing a product."),
 )  # fmt: skip
 
 

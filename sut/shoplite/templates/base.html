@@ -16,7 +16,7 @@
     </form>
     <nav aria-label="Main">
       <a href="/products">Products</a>
-      <a href="/cart">Cart</a>
+      <a href="/cart">Cart{% if cart_count %} ({{ cart_count }}){% endif %}</a>
       {% if user %}
         <a href="/orders">Orders</a>
         <a href="/profile">{{ user.name }}</a>

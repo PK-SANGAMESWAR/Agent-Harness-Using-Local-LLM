@@ -37,6 +37,16 @@ def current_user(request: Request) -> dict[str, Any] | None:
     return dict(row) if row else None
 
 
+def cart_count(request: Request, user: dict[str, Any] | None) -> int:
+    if user is None:
+        return 0
+    with store.connect(db_path(request)) as conn:
+        row = conn.execute(
+            "SELECT COALESCE(SUM(quantity), 0) FROM cart_items WHERE user_id = ?", (user["id"],)
+        ).fetchone()
+    return row[0]
+
+
 def require_user(request: Request) -> dict[str, Any]:
     user = current_user(request)
     if user is None:
@@ -65,5 +75,6 @@ def safe_next(target: str | None) -> str:
 
 def render(request: Request, template: str, status_code: int = 200, **ctx: Any):
     flashes = request.session.pop("flashes", [])
-    context = {"user": current_user(request), "flashes": flashes, **ctx}
+    user = current_user(request)
+    context = {"user": user, "cart_count": cart_count(request, user), "flashes": flashes, **ctx}
     return templates.TemplateResponse(request, template, context, status_code=status_code)

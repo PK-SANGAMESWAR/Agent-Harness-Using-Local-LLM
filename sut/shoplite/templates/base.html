@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopLite{% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/shop.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">ShopLite</a>
+    <nav aria-label="Main">
+      <a href="/products">Products</a>
+      <a href="/cart">Cart</a>
+      {% block auth_links %}<a href="/login">Log in</a>{% endblock %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">ShopLite demo store</footer>
+</body>
+</html>

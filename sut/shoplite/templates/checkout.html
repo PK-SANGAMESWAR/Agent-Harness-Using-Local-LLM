@@ -23,9 +23,9 @@
       <input id="city" name="city" value="{{ form.city or '' }}" autocomplete="address-level2">
     </label>
     <label for="postcode">Postcode
-      <input id="postcode" name="postcode" value="{{ form.postcode or '' }}" autocomplete="postal-code">
+      <input id="postcode" data-testid="postcode" name="postcode" value="{{ form.postcode or '' }}" autocomplete="postal-code">
     </label>
-    <button type="submit">Place order</button>
+    <button type="submit" data-testid="place-order">Place order</button>
   </form>
 </section>
 {% endblock %}

@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from sut.shoplite import store
@@ -7,6 +9,12 @@ from .conftest import login
 
 def money(cents: int) -> str:
     return f"${cents / 100:,.2f}"
+
+
+def total_of(html: str) -> str:
+    match = re.search(r'<td class="total"[^>]*>([^<]+)</td>', html)
+    assert match, "no cart total on page"
+    return match.group(1)
 
 
 def price(pid: int) -> int:
@@ -44,21 +52,21 @@ def test_empty_cart_message(alice):
 def test_add_shows_line_and_total(alice):
     html = add(alice, 1).text
     assert store.SEED_PRODUCTS[0][0] in html
-    assert f'<td class="total">{money(price(1))}</td>' in html
+    assert total_of(html) == money(price(1))
 
 
 def test_adding_same_product_merges_quantity(alice):
     add(alice, 2)
     html = add(alice, 2).text
     assert 'value="2"' in html
-    assert f'<td class="total">{money(2 * price(2))}</td>' in html
+    assert total_of(html) == money(2 * price(2))
 
 
 def test_total_is_sum_of_lines(alice):
     add(alice, 1)
     add(alice, 3)
     html = alice.post("/cart/update", data={"product_id": 3, "quantity": 3}).text
-    assert f'<td class="total">{money(price(1) + 3 * price(3))}</td>' in html
+    assert total_of(html) == money(price(1) + 3 * price(3))
 
 
 def test_update_to_zero_removes_line(alice):

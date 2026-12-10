@@ -1,6 +1,6 @@
 <ul class="grid">
   {% for p in products %}
-  <li class="card product">
+  <li class="card product"{% if testids %} data-testid="product-card"{% endif %}>
     <h2><a href="/products/{{ p.id }}">{{ p.name }}</a></h2>
     <p class="price">{{ p.price_cents | money }}</p>
     <p>{{ p.category | capitalize }}</p>

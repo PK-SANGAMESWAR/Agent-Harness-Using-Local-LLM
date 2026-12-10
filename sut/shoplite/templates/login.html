@@ -5,12 +5,12 @@
 {% include "_errors.html" %}
 <form class="stack" method="post" action="/login?next={{ next | urlencode }}">
   <label for="email">Email
-    <input id="email" name="email" type="email" autocomplete="username" value="{{ email }}" required>
+    <input id="email" data-testid="login-email" name="email" type="email" autocomplete="username" value="{{ email }}" required>
   </label>
   <label for="password">Password
-    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <input id="password" data-testid="login-password" name="password" type="password" autocomplete="current-password" required>
   </label>
-  <button type="submit">Log in</button>
+  <button type="submit" data-testid="login-submit">Log in</button>
 </form>
 <p>New here? <a href="/register">Create an account</a></p>
 {% endblock %}

@@ -9,9 +9,9 @@
   <form class="stack" method="post" action="/cart/add">
     <input type="hidden" name="product_id" value="{{ product.id }}">
     <label for="quantity">Quantity
-      <input id="quantity" name="quantity" type="number" min="1" max="{{ product.stock }}" value="1">
+      <input id="quantity" data-testid="quantity" name="quantity" type="number" min="1" max="{{ product.stock }}" value="1">
     </label>
-    <button type="submit">Add to cart</button>
+    <button type="submit" data-testid="add-to-cart">Add to cart</button>
   </form>
 </article>
 <p><a href="/products?category={{ product.category }}">More {{ product.category }}</a></p>

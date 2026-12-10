@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 from fastapi import HTTPException, Request
 from fastapi.responses import RedirectResponse
@@ -50,10 +50,21 @@ def cart_count(request: Request, user: dict[str, Any] | None) -> int:
     return row[0]
 
 
+def return_path(request: Request) -> str:
+    """Where to go after logging in: this page for GETs, the referring page for form posts."""
+    if request.method == "GET":
+        query = request.url.query
+        return request.url.path + (f"?{query}" if query else "")
+    ref = urlsplit(request.headers.get("referer", ""))
+    if ref.netloc == request.url.netloc and ref.path:
+        return ref.path + (f"?{ref.query}" if ref.query else "")
+    return "/"
+
+
 def require_user(request: Request) -> dict[str, Any]:
     user = current_user(request)
     if user is None:
-        raise LoginRequired(request.url.path)
+        raise LoginRequired(return_path(request))
     return user
 
 

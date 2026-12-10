@@ -86,3 +86,23 @@ def test_require_user_redirects_to_login_with_next(shop_client):
     assert r.headers["location"] == "/login?next=/members-only"
     login(shop_client)
     assert shop_client.get("/members-only").json() == {"email": "alice@shoplite.test"}
+
+
+def test_form_post_when_logged_out_returns_to_referring_page(shop_client):
+    r = shop_client.post(
+        "/cart/add",
+        data={"product_id": 1, "quantity": 1},
+        headers={"referer": "http://testserver/products/1"},
+        follow_redirects=False,
+    )
+    assert r.headers["location"] == "/login?next=/products/1"
+
+
+def test_form_post_without_referer_returns_home(shop_client):
+    r = shop_client.post("/cart/add", data={"product_id": 1}, follow_redirects=False)
+    assert r.headers["location"] == "/login?next=/"
+
+
+def test_get_redirect_keeps_query_string(shop_client):
+    r = shop_client.get("/orders?page=2", follow_redirects=False)
+    assert r.headers["location"] == "/login?next=/orders%3Fpage%3D2"

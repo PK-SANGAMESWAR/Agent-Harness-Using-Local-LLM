@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# QA-Swarm runtime output
+data/
+generated/
+test-results/
+.claude/settings.local.json

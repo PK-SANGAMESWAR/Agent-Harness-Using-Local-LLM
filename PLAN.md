@@ -18,7 +18,7 @@ Each phase ends with an exit check. Don't start the next phase until it passes.
 - [x] **ShopLite** (FastAPI + Jinja): auth, catalogue, search, cart, checkout, profile, admin; `data-testid` on key elements in roughly half the pages (so locator quality varies)
 - [x] 30 bug toggles via `BUG_PROFILE=b01,b07,...`; `eval_bugs` table filled; v1 and v2 profiles for regression
 - [ ] RealWorld Conduit implementation in Docker + 10 seeded bugs
-- [ ] `sut/` docker compose; backend coverage via coverage.py
+- [x] `sut/` docker compose; backend coverage via coverage.py
 
 **Exit:** `uv run tasks.py sut-up --profile none` passes a hand-written smoke test; each toggle verified by one hand-written test.
 
@@ -42,7 +42,7 @@ Each phase ends with an exit check. Don't start the next phase until it passes.
 - [x] 0.16 toggles b12–b17 (cart, including a race)
 - [x] 0.17 toggles b18–b23 (checkout, multi-step)
 - [x] 0.18 toggles b24–b30 (profile, admin, a11y, visual, performance)
-- [ ] 0.19 shoplite docker + compose + coverage.py; `tasks.py sut-up`; hand-written browser smoke against the container
+- [x] 0.19 shoplite docker + compose + coverage.py; `tasks.py sut-up`; hand-written browser smoke against the container
 - [ ] 0.20 conduit: choose an implementation (api-checker), Docker, seed c01–c10, one verifying test each
 
 ## Phase 1 — Model gateway (3 days)

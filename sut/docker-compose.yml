@@ -1,0 +1,14 @@
+# Systems under test. Bound to 127.0.0.1 only: never expose a seeded-bug app.
+services:
+  shoplite:
+    build:
+      context: ..
+      dockerfile: sut/shoplite/Dockerfile
+    image: qa-swarm/shoplite:dev
+    environment:
+      BUG_PROFILE: ${BUG_PROFILE:-none}
+    ports:
+      - "127.0.0.1:8100:8000"
+    volumes:
+      - ../data/coverage:/coverage
+    stop_grace_period: 15s

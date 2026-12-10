@@ -17,6 +17,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "coverage>=7.18.0",
     "ipykernel>=7.4.0",
     "pytest>=8.3",
     "pytest-json-report>=1.5.0",
@@ -51,3 +52,6 @@ extend-immutable-calls = ["fastapi.Depends", "fastapi.Form", "fastapi.Query"]
 
 [tool.ruff.lint.per-file-ignores]
 "sut/shoplite/bugs.py" = ["E501"]  # one-line bug descriptions are data
+
+[tool.coverage.paths]
+source = ["sut/", "/app/sut/"]

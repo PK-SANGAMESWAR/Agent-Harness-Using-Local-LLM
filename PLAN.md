@@ -12,11 +12,11 @@ Each phase ends with an exit check. Don't start the next phase until it passes.
 
 ## Phase 0 — Setup + system under test (SUT) with ground truth (4–5 days, do this first)
 
-- [ ] Repo skeleton (see CLAUDE.md), `uv`, Python 3.12, Node 18+, Docker, `tasks.py` (no `make` on Windows)
-- [ ] `playwright install chromium`, pytest-playwright, pytest-xdist, pytest-json-report
-- [ ] Ollama + models: fast, reason (**tool-capable**), code, embed; record RAM/VRAM usage
-- [ ] **ShopLite** (FastAPI + Jinja): auth, catalogue, search, cart, checkout, profile, admin; `data-testid` on key elements in roughly half the pages (so locator quality varies)
-- [ ] 30 bug toggles via `BUG_PROFILE=b01,b07,...`; `eval_bugs` table filled; v1 and v2 profiles for regression
+- [x] Repo skeleton (see CLAUDE.md), `uv`, Python 3.12, Node 18+, Docker, `tasks.py` (no `make` on Windows)
+- [x] `playwright install chromium`, pytest-playwright, pytest-xdist, pytest-json-report
+- [x] Ollama + models: fast, reason (**tool-capable**), code, embed; record RAM/VRAM usage
+- [x] **ShopLite** (FastAPI + Jinja): auth, catalogue, search, cart, checkout, profile, admin; `data-testid` on key elements in roughly half the pages (so locator quality varies)
+- [x] 30 bug toggles via `BUG_PROFILE=b01,b07,...`; `eval_bugs` table filled; v1 and v2 profiles for regression
 - [ ] RealWorld Conduit implementation in Docker + 10 seeded bugs
 - [ ] `sut/` docker compose; backend coverage via coverage.py
 
@@ -41,7 +41,7 @@ Each phase ends with an exit check. Don't start the next phase until it passes.
 - [x] 0.15 toggles b06–b11 (catalogue and search)
 - [x] 0.16 toggles b12–b17 (cart, including a race)
 - [x] 0.17 toggles b18–b23 (checkout, multi-step)
-- [ ] 0.18 toggles b24–b30 (profile, admin, a11y, visual, performance)
+- [x] 0.18 toggles b24–b30 (profile, admin, a11y, visual, performance)
 - [ ] 0.19 shoplite docker + compose + coverage.py; `tasks.py sut-up`; hand-written browser smoke against the container
 - [ ] 0.20 conduit: choose an implementation (api-checker), Docker, seed c01–c10, one verifying test each
 

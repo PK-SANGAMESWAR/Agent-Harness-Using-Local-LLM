@@ -7,6 +7,7 @@ from decimal import Decimal, InvalidOperation
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
 
 from sut.shoplite import store
+from sut.shoplite.bugs import active_bugs
 from sut.shoplite.web import db_path, flash, redirect, render, require_admin
 
 router = APIRouter(prefix="/admin/products", dependencies=[Depends(require_admin)])
@@ -14,7 +15,9 @@ router = APIRouter(prefix="/admin/products", dependencies=[Depends(require_admin
 CATEGORIES = ("books", "electronics", "kitchen", "garden")
 
 
-def parse_product(form: dict[str, str]) -> tuple[tuple | None, list[str]]:
+def parse_product(
+    form: dict[str, str], allow_negative_stock: bool = False
+) -> tuple[tuple | None, list[str]]:
     """Validate the form; return (name, category, price_cents, stock, description) or errors."""
     errors = []
     name = form["name"].strip()
@@ -30,7 +33,8 @@ def parse_product(form: dict[str, str]) -> tuple[tuple | None, list[str]]:
     except InvalidOperation:
         errors.append("Price must be a positive amount.")
     stock_raw = form["stock"].strip()
-    if not stock_raw.isdigit():
+    digits = stock_raw.removeprefix("-") if allow_negative_stock else stock_raw
+    if not digits.isdigit():
         errors.append("Stock must be a whole number of 0 or more.")
     if errors:
         return None, errors
@@ -76,7 +80,7 @@ def create_product(
     description: str = Form(""),
 ):
     form = _form(name, category, price, stock, description)
-    values, errors = parse_product(form)
+    values, errors = parse_product(form, active_bugs(request).on("b27"))
     if errors:
         return _render_form(request, form, "/admin/products/new", errors, 422)
     with store.connect(db_path(request)) as conn:
@@ -117,7 +121,7 @@ def edit_product(
 ):
     _get(request, product_id)
     form = _form(name, category, price, stock, description)
-    values, errors = parse_product(form)
+    values, errors = parse_product(form, active_bugs(request).on("b27"))
     if errors:
         return _render_form(request, form, f"/admin/products/{product_id}/edit", errors, 422)
     with store.connect(db_path(request)) as conn:

@@ -59,7 +59,7 @@ def require_user(request: Request) -> dict[str, Any]:
 
 def require_admin(request: Request) -> dict[str, Any]:
     user = require_user(request)
-    if not user["is_admin"]:
+    if not user["is_admin"] and not active_bugs(request).on("b26"):
         raise HTTPException(status_code=403)
     return user
 
@@ -86,5 +86,13 @@ def safe_next(target: str | None) -> str:
 def render(request: Request, template: str, status_code: int = 200, **ctx: Any):
     flashes = request.session.pop("flashes", [])
     user = current_user(request)
-    context = {"user": user, "cart_count": cart_count(request, user), "flashes": flashes, **ctx}
+    bug = active_bugs(request)
+    context = {
+        "user": user,
+        "cart_count": cart_count(request, user),
+        "flashes": flashes,
+        "admin_link_for_all": bug.on("b26"),
+        "fixed_header": bug.on("b29"),
+        **ctx,
+    }
     return templates.TemplateResponse(request, template, context, status_code=status_code)

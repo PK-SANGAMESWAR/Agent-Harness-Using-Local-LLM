@@ -57,6 +57,8 @@ def product_detail(request: Request, product_id: int):
     if row is None:
         raise HTTPException(status_code=404)
     bug = active_bugs(request)
+    if bug.on("b30"):
+        time.sleep(3.2)
     return render(
         request,
         "product.html",

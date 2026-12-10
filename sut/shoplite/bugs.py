@@ -87,6 +87,21 @@ BUGS: dict[str, Bug] = _bugs(
         description="Order history lists orders placed by other customers."),
     Bug(id="b23", category="functional", steps_to_reach=5,
         description="After a checkout validation error, the address fields are emptied."),
+    # profile, admin, a11y, visual, performance
+    Bug(id="b24", category="persistence", steps_to_reach=2,
+        description="Changing your name on the profile page reports success but the name is not saved."),
+    Bug(id="b25", category="auth", steps_to_reach=2,
+        description="Changing the password works without the correct current password."),
+    Bug(id="b26", category="auth", steps_to_reach=1,
+        description="Customers see the Admin link and can open the product admin pages."),
+    Bug(id="b27", category="validation", steps_to_reach=3,
+        description="The admin product form accepts a negative stock level."),
+    Bug(id="b28", category="a11y", steps_to_reach=1, needs_browser=True,
+        description="The email field on the registration form has no accessible label."),
+    Bug(id="b29", category="visual", steps_to_reach=1, needs_browser=True,
+        description="On a phone-width screen the site header covers the page heading."),
+    Bug(id="b30", category="performance", steps_to_reach=1,
+        description="Product detail pages take more than 3 seconds to load."),
 )  # fmt: skip
 
 

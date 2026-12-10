@@ -7,6 +7,7 @@ import sqlite3
 from fastapi import APIRouter, Depends, Form, Request
 
 from sut.shoplite import store
+from sut.shoplite.bugs import active_bugs
 from sut.shoplite.routes.auth import EMAIL_RE, MIN_PASSWORD
 from sut.shoplite.web import db_path, flash, redirect, render, require_user
 
@@ -36,10 +37,13 @@ def update_profile(
     if not errors:
         try:
             with store.connect(db_path(request)) as conn:
-                conn.execute(
-                    "UPDATE users SET name = ?, email = ? WHERE id = ?",
-                    (name.strip(), email, user["id"]),
-                )
+                if active_bugs(request).on("b24"):
+                    conn.execute("UPDATE users SET email = ? WHERE id = ?", (email, user["id"]))
+                else:
+                    conn.execute(
+                        "UPDATE users SET name = ?, email = ? WHERE id = ?",
+                        (name.strip(), email, user["id"]),
+                    )
         except sqlite3.IntegrityError:
             errors.append("That email is already registered.")
     if errors:
@@ -61,7 +65,8 @@ def change_password(
             "SELECT password_hash FROM users WHERE id = ?", (user["id"],)
         ).fetchone()[0]
         errors = []
-        if not store.verify_password(current, stored):
+        checks_current = not active_bugs(request).on("b25")
+        if checks_current and not store.verify_password(current, stored):
             errors.append("Current password is incorrect.")
         if len(new) < MIN_PASSWORD:
             errors.append(f"New password must be at least {MIN_PASSWORD} characters.")

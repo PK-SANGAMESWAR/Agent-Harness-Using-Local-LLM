@@ -75,7 +75,9 @@ def logout(request: Request):
 
 @router.get("/register")
 def register_form(request: Request):
-    return render(request, "register.html", form={})
+    return render(
+        request, "register.html", form={}, email_unlabelled=active_bugs(request).on("b28")
+    )
 
 
 @router.post("/register")
@@ -103,7 +105,14 @@ def register(
             errors.append("That email is already registered.")
     if errors:
         form = {"name": name, "email": email}
-        return render(request, "register.html", status_code=422, form=form, errors=errors)
+        return render(
+            request,
+            "register.html",
+            status_code=422,
+            form=form,
+            errors=errors,
+            email_unlabelled=bug.on("b28"),
+        )
     request.session.clear()
     request.session["user_id"] = user_id
     flash(request, "Welcome to ShopLite!")

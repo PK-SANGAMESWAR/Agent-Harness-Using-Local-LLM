@@ -75,3 +75,19 @@ def test_no_bug_ids_in_served_files():
     root = Path(bugs.__file__).parent
     for path in [*root.glob("templates/*"), *root.glob("static/*")]:
         assert not re.search(r"\bb\d\d\b", path.read_text(encoding="utf-8")), path
+
+
+def test_bug_set_meets_coverage_rules():
+    assert len(bugs.BUGS) == 30
+    assert {b.category for b in bugs.BUGS.values()} == set(bugs.Category.__args__)
+    assert sum(b.steps_to_reach >= 3 for b in bugs.BUGS.values()) >= 5
+    profiles = bugs.load_profiles()
+    assert set(profiles["v1"]) & set(profiles["v2"]), "v2 carries some v1 bugs over"
+    assert set(profiles["v1"]) - set(profiles["v2"]), "v2 fixes some v1 bugs"
+
+
+def test_every_bug_has_a_verifying_test():
+    tests_dir = Path(__file__).parent / "bugs"
+    source = "".join(p.read_text(encoding="utf-8") for p in tests_dir.glob("test_*.py"))
+    missing = [b for b in bugs.BUGS if f'both_ways("{b}")' not in source]
+    assert missing == []

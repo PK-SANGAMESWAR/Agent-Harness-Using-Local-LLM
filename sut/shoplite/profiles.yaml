@@ -1,5 +1,5 @@
 # Named BUG_PROFILEs. Ground truth for evals: never readable by agents.
 # v1 = first release; v2 = next release (some v1 bugs fixed, new ones added).
 # Every registered bug belongs to at least one of them.
-v1: []
-v2: []
+v1: [b01, b02, b03]
+v2: [b01, b03, b04, b05]

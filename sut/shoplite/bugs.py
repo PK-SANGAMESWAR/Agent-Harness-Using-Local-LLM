@@ -36,7 +36,19 @@ def _bugs(*items: Bug) -> dict[str, Bug]:
 
 
 # Filled one toggle at a time (add-bug-toggle skill).
-BUGS: dict[str, Bug] = _bugs()
+BUGS: dict[str, Bug] = _bugs(
+    # auth area
+    Bug(id="b01", category="auth", steps_to_reach=2,
+        description="After logging out, account pages such as order history are still reachable."),
+    Bug(id="b02", category="validation", steps_to_reach=1,
+        description="Registration accepts an email address with no domain suffix (dan@shoplite)."),
+    Bug(id="b03", category="error_handling", steps_to_reach=1,
+        description="Logging in with a non-ASCII character in the email returns a server error."),
+    Bug(id="b04", category="functional", steps_to_reach=2,
+        description="Logging in from a protected page lands on the home page, not the page asked for."),
+    Bug(id="b05", category="validation", steps_to_reach=1,
+        description="Registration accepts a 7-character password despite the 8-character rule."),
+)  # fmt: skip
 
 
 def load_profiles(path: Path = PROFILES_PATH) -> dict[str, list[str]]:

@@ -8,8 +8,9 @@ from sut.shoplite.app import create_app
 def make_client(tmp_path):
     """Build a ShopLite client for a BUG_PROFILE (default: no bugs) on a fresh database."""
 
-    def build(profile: str = "none") -> TestClient:
-        return TestClient(create_app(db_path=tmp_path / f"shop-{profile}.db", profile=profile))
+    def build(profile: str = "none", raise_errors: bool = True) -> TestClient:
+        app = create_app(db_path=tmp_path / f"shop-{profile}.db", profile=profile)
+        return TestClient(app, raise_server_exceptions=raise_errors)
 
     return build
 

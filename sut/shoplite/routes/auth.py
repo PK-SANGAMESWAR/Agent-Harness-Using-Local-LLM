@@ -8,21 +8,29 @@ import sqlite3
 from fastapi import APIRouter, Form, Request
 
 from sut.shoplite import store
+from sut.shoplite.bugs import active_bugs
 from sut.shoplite.web import db_path, flash, redirect, render, safe_next
 
 router = APIRouter()
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+LOOSE_EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+$")
 MIN_PASSWORD = 8
 
 
-def validate_account(name: str, email: str, password: str) -> list[str]:
+def validate_account(
+    name: str,
+    email: str,
+    password: str,
+    loose_email: bool = False,
+    min_password: int = MIN_PASSWORD,
+) -> list[str]:
     errors = []
     if not name.strip():
         errors.append("Name is required.")
-    if not EMAIL_RE.match(email.strip()):
+    if not (LOOSE_EMAIL_RE if loose_email else EMAIL_RE).match(email.strip()):
         errors.append("Enter a valid email address.")
-    if len(password) < MIN_PASSWORD:
+    if len(password) < min_password:
         errors.append(f"Password must be at least {MIN_PASSWORD} characters.")
     return errors
 
@@ -35,6 +43,8 @@ def login_form(request: Request, next: str = "/"):
 @router.post("/login")
 def login(request: Request, email: str = Form(""), password: str = Form(""), next: str = "/"):
     email = email.strip().lower()
+    if active_bugs(request).on("b03"):
+        email = email.encode("ascii").decode()
     with store.connect(db_path(request)) as conn:
         row = conn.execute(
             "SELECT id, password_hash FROM users WHERE email = ?", (email,)
@@ -50,12 +60,15 @@ def login(request: Request, email: str = Form(""), password: str = Form(""), nex
         )
     request.session.clear()
     request.session["user_id"] = row["id"]
-    return redirect(safe_next(next))
+    return redirect("/" if active_bugs(request).on("b04") else safe_next(next))
 
 
 @router.post("/logout")
 def logout(request: Request):
-    request.session.clear()
+    if active_bugs(request).on("b01"):
+        request.session.pop("user", None)
+    else:
+        request.session.clear()
     flash(request, "You have been logged out.")
     return redirect("/")
 
@@ -70,7 +83,14 @@ def register(
     request: Request, name: str = Form(""), email: str = Form(""), password: str = Form("")
 ):
     email = email.strip().lower()
-    errors = validate_account(name, email, password)
+    bug = active_bugs(request)
+    errors = validate_account(
+        name,
+        email,
+        password,
+        loose_email=bug.on("b02"),
+        min_password=MIN_PASSWORD - 1 if bug.on("b05") else MIN_PASSWORD,
+    )
     if not errors:
         try:
             with store.connect(db_path(request)) as conn:

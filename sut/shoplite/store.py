@@ -64,7 +64,7 @@ SEED_PRODUCTS = [
 def hash_password(password: str, salt: str | None = None) -> str:
     """Return 'salt$digest'. Seed users pass a fixed salt so the seed stays deterministic."""
     salt = salt or secrets.token_hex(8)
-    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), 50_000).hex()
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), 1_000).hex()
     return f"{salt}${digest}"
 
 

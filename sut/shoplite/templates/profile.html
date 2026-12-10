@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %} · Profile{% endblock %}
+{% block content %}
+<h1>Your profile</h1>
+{% include "_errors.html" %}
+<section aria-labelledby="details-heading">
+  <h2 id="details-heading">Details</h2>
+  <form class="stack" method="post" action="/profile" novalidate>
+    <label for="name">Full name
+      <input id="name" name="name" value="{{ form.name }}" autocomplete="name">
+    </label>
+    <label for="email">Email
+      <input id="email" name="email" type="email" value="{{ form.email }}" autocomplete="email">
+    </label>
+    <button type="submit">Save details</button>
+  </form>
+</section>
+<section aria-labelledby="password-heading">
+  <h2 id="password-heading">Change password</h2>
+  <form class="stack" method="post" action="/profile/password">
+    <label for="current">Current password
+      <input id="current" name="current" type="password" autocomplete="current-password">
+    </label>
+    <label for="new">New password
+      <input id="new" name="new" type="password" autocomplete="new-password">
+    </label>
+    <label for="confirm">Confirm new password
+      <input id="confirm" name="confirm" type="password" autocomplete="new-password">
+    </label>
+    <button type="submit">Change password</button>
+  </form>
+</section>
+{% endblock %}

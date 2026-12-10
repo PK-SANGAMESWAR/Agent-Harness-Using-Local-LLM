@@ -39,7 +39,7 @@ def login(request: Request, email: str = Form(""), password: str = Form(""), nex
         row = conn.execute(
             "SELECT id, password_hash FROM users WHERE email = ?", (email,)
         ).fetchone()
-    if row is None or row["password_hash"] != store.hash_password(email, password):
+    if row is None or not store.verify_password(password, row["password_hash"]):
         return render(
             request,
             "login.html",
@@ -76,7 +76,7 @@ def register(
             with store.connect(db_path(request)) as conn:
                 cur = conn.execute(
                     "INSERT INTO users(email, name, password_hash) VALUES (?, ?, ?)",
-                    (email, name.strip(), store.hash_password(email, password)),
+                    (email, name.strip(), store.hash_password(password)),
                 )
                 user_id = cur.lastrowid
         except sqlite3.IntegrityError:

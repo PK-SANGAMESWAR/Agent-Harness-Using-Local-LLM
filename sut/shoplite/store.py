@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
+import secrets
 import sqlite3
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -59,8 +61,16 @@ SEED_PRODUCTS = [
 ]
 
 
-def hash_password(email: str, password: str) -> str:
-    return hashlib.pbkdf2_hmac("sha256", password.encode(), email.encode(), 50_000).hex()
+def hash_password(password: str, salt: str | None = None) -> str:
+    """Return 'salt$digest'. Seed users pass a fixed salt so the seed stays deterministic."""
+    salt = salt or secrets.token_hex(8)
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), 50_000).hex()
+    return f"{salt}${digest}"
+
+
+def verify_password(password: str, stored: str) -> bool:
+    salt, _, _digest = stored.partition("$")
+    return hmac.compare_digest(hash_password(password, salt), stored)
 
 
 @contextmanager
@@ -85,7 +95,10 @@ def reset(path: Path) -> None:
         conn.executescript(SCHEMA)
         conn.executemany(
             "INSERT INTO users(email, name, password_hash, is_admin) VALUES (?, ?, ?, ?)",
-            [(e, n, hash_password(e, p), int(a)) for e, n, p, a in SEED_USERS],
+            [
+                (e, n, hash_password(p, f"seed-{i}"), int(a))
+                for i, (e, n, p, a) in enumerate(SEED_USERS)
+            ],
         )
         conn.executemany(
             "INSERT INTO products(name, category, price_cents, stock, description)"

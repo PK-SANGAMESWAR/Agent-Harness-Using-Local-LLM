@@ -9,6 +9,11 @@
 <body>
   <header class="site-header">
     <a class="brand" href="/">ShopLite</a>
+    <form role="search" method="get" action="/search">
+      <label for="q" class="visually-hidden">Search products</label>
+      <input id="q" name="q" type="search" placeholder="Search products" value="{{ q or '' }}">
+      <button type="submit">Search</button>
+    </form>
     <nav aria-label="Main">
       <a href="/products">Products</a>
       <a href="/cart">Cart</a>

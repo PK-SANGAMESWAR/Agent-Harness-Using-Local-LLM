@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %} · {{ product.name }}{% endblock %}
+{% block content %}
+<article class="card">
+  <h1>{{ product.name }}</h1>
+  <p class="price">{{ product.price_cents | money }}</p>
+  <p>{{ product.description }}</p>
+  <p>{{ product.stock }} in stock</p>
+  {% block buy %}{% endblock %}
+</article>
+<p><a href="/products?category={{ product.category }}">More {{ product.category }}</a></p>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %} · Products{% endblock %}
+{% block content %}
+<h1>Products{% if category %}: {{ category | capitalize }}{% endif %}</h1>
+<nav aria-label="Categories" class="pagination">
+  <a href="/products">All</a>
+  {% for c in categories %}<a href="/products?category={{ c }}">{{ c | capitalize }}</a>{% endfor %}
+</nav>
+{% include "_product_cards.html" %}
+{% set cat = "&category=" ~ category if category else "" %}
+<nav aria-label="Pagination" class="pagination">
+  {% if page > 1 %}<a rel="prev" href="/products?page={{ page - 1 }}{{ cat }}">Previous</a>{% endif %}
+  <span>Page {{ page }} of {{ pages }}</span>
+  {% if page < pages %}<a rel="next" href="/products?page={{ page + 1 }}{{ cat }}">Next</a>{% endif %}
+</nav>
+{% endblock %}

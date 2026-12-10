@@ -30,7 +30,7 @@ Each phase ends with an exit check. Don't start the next phase until it passes.
 - [x] 0.4 db: `db/schema.sql` (ARCHITECTURE §11) plus `scripts/init_db.py`; test that every table exists, WAL is on, and a rerun is idempotent
 - [x] 0.5 shoplite core: app factory, its own SQLite store, deterministic seed, `/health`, unlinked `/__sut/reset`, base layout; test that health is OK and reset restores the seed
 - [x] 0.6 shoplite auth: register, login, logout, session; test that protected pages redirect when logged out
-- [ ] 0.7 shoplite catalogue: list with pagination, product detail, search; tests for page sizes, the last page and search hits
+- [x] 0.7 shoplite catalogue: list with pagination, product detail, search; tests for page sizes, the last page and search hits
 - [ ] 0.8 shoplite cart: add, update quantity, remove, totals; test that the total equals the sum of the lines
 - [ ] 0.9 shoplite checkout: address form with validation, place order, confirmation, order history; tests for validation errors and order persistence
 - [ ] 0.10 shoplite profile: view, edit name and email, change password; tests for persistence and validation

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %} · Search{% endblock %}
+{% block content %}
+<h1>Search</h1>
+{% if not q %}
+  <p>Type something to search for.</p>
+{% elif products %}
+  <p>{{ products | length }} result{{ "s" if products | length != 1 }} for "{{ q }}"</p>
+  {% include "_product_cards.html" %}
+{% else %}
+  <p>No products match "{{ q }}".</p>
+{% endif %}
+{% endblock %}

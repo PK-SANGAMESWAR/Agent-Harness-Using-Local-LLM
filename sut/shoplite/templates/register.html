@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %} · Register{% endblock %}
+{% block content %}
+<h1>Create an account</h1>
+{% include "_errors.html" %}
+<form class="stack" method="post" action="/register" novalidate>
+  <label for="name">Full name
+    <input id="name" name="name" value="{{ form.name or '' }}" autocomplete="name">
+  </label>
+  <label for="email">Email
+    <input id="email" name="email" type="email" value="{{ form.email or '' }}" autocomplete="email">
+  </label>
+  <label for="password">Password (at least 8 characters)
+    <input id="password" name="password" type="password" autocomplete="new-password">
+  </label>
+  <button type="submit">Register</button>
+</form>
+<p>Already have an account? <a href="/login">Log in</a></p>
+{% endblock %}

@@ -12,10 +12,21 @@
     <nav aria-label="Main">
       <a href="/products">Products</a>
       <a href="/cart">Cart</a>
-      {% block auth_links %}<a href="/login">Log in</a>{% endblock %}
+      {% if user %}
+        <a href="/orders">Orders</a>
+        <a href="/profile">{{ user.name }}</a>
+        {% if user.is_admin %}<a href="/admin/products">Admin</a>{% endif %}
+        <form method="post" action="/logout" class="inline"><button type="submit" class="secondary">Log out</button></form>
+      {% else %}
+        <a href="/login">Log in</a>
+        <a href="/register">Register</a>
+      {% endif %}
     </nav>
   </header>
   <main>
+    {% for kind, message in flashes or [] %}
+      <div class="flash {{ kind }}" role="status">{{ message }}</div>
+    {% endfor %}
     {% block content %}{% endblock %}
   </main>
   <footer class="site-footer">ShopLite demo store</footer>

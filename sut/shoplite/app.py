@@ -7,13 +7,11 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
 
 from sut.shoplite import store
-
-HERE = Path(__file__).resolve().parent
-templates = Jinja2Templates(directory=HERE / "templates")
+from sut.shoplite.routes import auth
+from sut.shoplite.web import HERE, LoginRequired, login_redirect, render
 
 
 def create_app(db_path: Path, profile: str = "none") -> FastAPI:
@@ -23,6 +21,7 @@ def create_app(db_path: Path, profile: str = "none") -> FastAPI:
     app.state.profile = profile
     app.add_middleware(SessionMiddleware, secret_key="shoplite-local-only", same_site="lax")
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
+    app.add_exception_handler(LoginRequired, lambda _req, exc: login_redirect(exc))
     store.reset(app.state.db_path)
 
     @app.get("/health")
@@ -36,6 +35,7 @@ def create_app(db_path: Path, profile: str = "none") -> FastAPI:
 
     @app.get("/", response_class=HTMLResponse)
     def home(request: Request):
-        return templates.TemplateResponse(request, "home.html", {})
+        return render(request, "home.html")
 
+    app.include_router(auth.router)
     return app

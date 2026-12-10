@@ -12,7 +12,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
 from sut.shoplite import store
-from sut.shoplite.routes import auth, cart, catalogue
+from sut.shoplite.routes import auth, cart, catalogue, checkout
 from sut.shoplite.web import HERE, LoginRequired, login_redirect, render
 
 
@@ -40,7 +40,7 @@ def create_app(db_path: Path, profile: str = "none") -> FastAPI:
     def home(request: Request):
         return render(request, "home.html")
 
-    for module in (auth, catalogue, cart):
+    for module in (auth, catalogue, cart, checkout):
         app.include_router(module.router)
     return app
 

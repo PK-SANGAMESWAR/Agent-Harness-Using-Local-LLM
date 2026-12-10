@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %} · Checkout{% endblock %}
+{% block content %}
+<h1>Checkout</h1>
+{% include "_errors.html" %}
+<section aria-labelledby="summary-heading">
+  <h2 id="summary-heading">Order summary</h2>
+  <ul>
+    {% for line in lines %}<li>{{ line.quantity }} × {{ line.name }}: {{ line.subtotal_cents | money }}</li>{% endfor %}
+  </ul>
+  <p class="price">Total: {{ total | money }}</p>
+</section>
+<section aria-labelledby="address-heading">
+  <h2 id="address-heading">Delivery address</h2>
+  <form class="stack" method="post" action="/checkout" novalidate>
+    <label for="full_name">Full name
+      <input id="full_name" name="full_name" value="{{ form.full_name or '' }}" autocomplete="name">
+    </label>
+    <label for="address">Address
+      <input id="address" name="address" value="{{ form.address or '' }}" autocomplete="street-address">
+    </label>
+    <label for="city">City
+      <input id="city" name="city" value="{{ form.city or '' }}" autocomplete="address-level2">
+    </label>
+    <label for="postcode">Postcode
+      <input id="postcode" name="postcode" value="{{ form.postcode or '' }}" autocomplete="postal-code">
+    </label>
+    <button type="submit">Place order</button>
+  </form>
+</section>
+{% endblock %}

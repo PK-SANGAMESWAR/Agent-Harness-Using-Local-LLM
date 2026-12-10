@@ -35,6 +35,7 @@ addopts = "--strict-markers --import-mode=importlib"
 markers = [
     "browser: needs Playwright Chromium",
     "live: needs the gateway and Ollama",
+    "sut: needs ShopLite running (uv run tasks.py sut-up)",
 ]
 
 [tool.ruff]

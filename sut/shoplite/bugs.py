@@ -48,6 +48,19 @@ BUGS: dict[str, Bug] = _bugs(
         description="Logging in from a protected page lands on the home page, not the page asked for."),
     Bug(id="b05", category="validation", steps_to_reach=1,
         description="Registration accepts a 7-character password despite the 8-character rule."),
+    # catalogue and search
+    Bug(id="b06", category="functional", steps_to_reach=2,
+        description="Catalogue page 2 onward starts with the last product of the previous page, so it is listed twice."),
+    Bug(id="b07", category="functional", steps_to_reach=1,
+        description="Search is case-sensitive: 'LAMP' finds nothing although 'Desk Lamp' exists."),
+    Bug(id="b08", category="error_handling", steps_to_reach=1,
+        description="Searching for text containing an apostrophe returns a server error."),
+    Bug(id="b09", category="performance", steps_to_reach=1,
+        description="Search results take more than 3 seconds to load."),
+    Bug(id="b10", category="a11y", steps_to_reach=1, needs_browser=True,
+        description="The quantity field on the product page has no accessible label."),
+    Bug(id="b11", category="ui_state", steps_to_reach=2, needs_browser=True,
+        description="Changing the quantity on a product page disables 'Add to cart' for valid quantities."),
 )  # fmt: skip
 
 

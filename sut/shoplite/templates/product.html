@@ -6,13 +6,27 @@
   <p class="price">{{ product.price_cents | money }}</p>
   <p>{{ product.description }}</p>
   <p>{{ product.stock }} in stock</p>
-  <form class="stack" method="post" action="/cart/add">
+  <form class="stack" id="add-form" method="post" action="/cart/add">
     <input type="hidden" name="product_id" value="{{ product.id }}">
-    <label for="quantity">Quantity
-      <input id="quantity" data-testid="quantity" name="quantity" type="number" min="1" max="{{ product.stock }}" value="1">
-    </label>
+    {% set qty_input %}<input id="quantity" data-testid="quantity" name="quantity" type="number" min="1" max="{{ product.stock }}" value="1">{% endset %}
+    {% if detached_qty_label %}
+    <span>Quantity</span> {{ qty_input }}
+    {% else %}
+    <label for="quantity">Quantity {{ qty_input }}</label>
+    {% endif %}
     <button type="submit" data-testid="add-to-cart">Add to cart</button>
   </form>
+  <script>
+    (() => {
+      const qty = document.getElementById("quantity");
+      const button = document.querySelector("#add-form button[type=submit]");
+      qty.addEventListener("input", () => {
+        const n = Number(qty.value);
+        const ok = Number.isInteger(n) && n >= 1 && n <= Number(qty.max);
+        button.disabled = {{ "ok" if qty_guard_inverted else "!ok" }};
+      });
+    })();
+  </script>
 </article>
 <p><a href="/products?category={{ product.category }}">More {{ product.category }}</a></p>
 {% endblock %}

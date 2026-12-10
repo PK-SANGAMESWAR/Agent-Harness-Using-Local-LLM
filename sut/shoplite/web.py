@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-from fastapi import Request
+from fastapi import HTTPException, Request
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 
@@ -51,6 +51,13 @@ def require_user(request: Request) -> dict[str, Any]:
     user = current_user(request)
     if user is None:
         raise LoginRequired(request.url.path)
+    return user
+
+
+def require_admin(request: Request) -> dict[str, Any]:
+    user = require_user(request)
+    if not user["is_admin"]:
+        raise HTTPException(status_code=403)
     return user
 
 

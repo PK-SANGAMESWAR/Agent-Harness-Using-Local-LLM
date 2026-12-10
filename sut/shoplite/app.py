@@ -12,10 +12,10 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
 from sut.shoplite import store
-from sut.shoplite.routes import auth, cart, catalogue, checkout, profile
+from sut.shoplite.routes import admin, auth, cart, catalogue, checkout, profile
 from sut.shoplite.web import HERE, LoginRequired, login_redirect, render
 
-ROUTE_MODULES = (auth, catalogue, cart, checkout, profile)
+ROUTE_MODULES = (auth, catalogue, cart, checkout, profile, admin)
 
 
 def create_app(db_path: Path, profile: str = "none") -> FastAPI:
@@ -48,6 +48,7 @@ def create_app(db_path: Path, profile: str = "none") -> FastAPI:
 
 
 async def http_error(request: Request, exc: StarletteHTTPException):
-    if exc.status_code == 404:
-        return render(request, "not_found.html", status_code=404)
+    page = {403: "forbidden.html", 404: "not_found.html"}.get(exc.status_code)
+    if page:
+        return render(request, page, status_code=exc.status_code)
     return await http_exception_handler(request, exc)

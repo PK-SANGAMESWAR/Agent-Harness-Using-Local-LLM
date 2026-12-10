@@ -25,7 +25,7 @@ Each phase ends with an exit check. Don't start the next phase until it passes.
 ### Breakdown
 
 - [x] 0.1 skeleton: pyproject deps and groups, ruff and pytest config (markers `browser`, `live`), `tasks.py`, package dirs; test that `tasks.py` maps each command and that the empty suite runs green
-- [ ] 0.2 browser tooling: pytest-playwright, xdist, json-report, Chromium installed; browser test that loads a local page and finds an element by role
+- [x] 0.2 browser tooling: pytest-playwright, xdist, json-report, Chromium installed; browser test that loads a local page and finds an element by role
 - [ ] 0.3 models: `config/models.yaml` aliases plus a pydantic loader; unit test that the config validates; live test that every model is pulled and `reason` lists the `tools` capability; RAM/VRAM in `docs/benchmarks.md`
 - [ ] 0.4 db: `db/schema.sql` (ARCHITECTURE §11) plus `scripts/init_db.py`; test that every table exists, WAL is on, and a rerun is idempotent
 - [ ] 0.5 shoplite core: app factory, its own SQLite store, deterministic seed, `/health`, unlinked `/__sut/reset`, base layout; test that health is OK and reset restores the seed

@@ -18,11 +18,12 @@ from sut.shoplite.web import HERE, LoginRequired, login_redirect, render
 ROUTE_MODULES = (auth, catalogue, cart, checkout, profile, admin)
 
 
-def create_app(db_path: Path, profile: str = "none") -> FastAPI:
+def create_app(db_path: Path, profile: str = "none", payment_delay_s: float = 0.0) -> FastAPI:
     """Build the app on a freshly seeded database. `profile` is the BUG_PROFILE."""
     app = FastAPI(title="ShopLite", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.db_path = Path(db_path)
     app.state.profile = profile
+    app.state.payment_delay_s = payment_delay_s
     app.state.bugs = bugs.ActiveBugs(bugs.parse_profile(profile))
     app.add_middleware(SessionMiddleware, secret_key="shoplite-local-only", same_site="lax")
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")

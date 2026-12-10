@@ -40,7 +40,7 @@ Each phase ends with an exit check. Don't start the next phase until it passes.
 - [x] 0.14 toggles b01–b05 (auth)
 - [x] 0.15 toggles b06–b11 (catalogue and search)
 - [x] 0.16 toggles b12–b17 (cart, including a race)
-- [ ] 0.17 toggles b18–b23 (checkout, multi-step)
+- [x] 0.17 toggles b18–b23 (checkout, multi-step)
 - [ ] 0.18 toggles b24–b30 (profile, admin, a11y, visual, performance)
 - [ ] 0.19 shoplite docker + compose + coverage.py; `tasks.py sut-up`; hand-written browser smoke against the container
 - [ ] 0.20 conduit: choose an implementation (api-checker), Docker, seed c01–c10, one verifying test each

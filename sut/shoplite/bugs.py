@@ -74,6 +74,19 @@ BUGS: dict[str, Bug] = _bugs(
         description="Updating a cart quantity to a very large number returns a server error."),
     Bug(id="b17", category="ui_state", steps_to_reach=3,
         description="The cart count in the header does not go down after removing a product."),
+    # checkout
+    Bug(id="b18", category="validation", steps_to_reach=4,
+        description="Checkout accepts a one-character postcode."),
+    Bug(id="b19", category="race", steps_to_reach=4,
+        description="Submitting 'Place order' twice quickly creates two orders for one cart."),
+    Bug(id="b20", category="persistence", steps_to_reach=5,
+        description="Placing an order does not reduce the product's stock."),
+    Bug(id="b21", category="error_handling", steps_to_reach=4,
+        description="Placing an order with an emoji in the full name returns a server error."),
+    Bug(id="b22", category="auth", steps_to_reach=2,
+        description="Order history lists orders placed by other customers."),
+    Bug(id="b23", category="functional", steps_to_reach=5,
+        description="After a checkout validation error, the address fields are emptied."),
 )  # fmt: skip
 
 

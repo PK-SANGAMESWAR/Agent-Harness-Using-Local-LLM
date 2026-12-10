@@ -35,11 +35,11 @@ def shop_server(tmp_path):
 
     servers = []
 
-    def start(profile: str = "none") -> str:
+    def start(profile: str = "none", **app_kw) -> str:
         with socket.socket() as s:
             s.bind(("127.0.0.1", 0))
             port = s.getsockname()[1]
-        app = create_app(db_path=tmp_path / f"live-{profile}.db", profile=profile)
+        app = create_app(db_path=tmp_path / f"live-{profile}.db", profile=profile, **app_kw)
         server = uvicorn.Server(uvicorn.Config(app, port=port, log_level="warning"))
         threading.Thread(target=server.run, daemon=True).start()
         deadline = time.monotonic() + 10

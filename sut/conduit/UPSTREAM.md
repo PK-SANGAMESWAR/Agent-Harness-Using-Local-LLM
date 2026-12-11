@@ -11,4 +11,12 @@ The first commit that adds this directory is byte-identical to upstream at that 
 
 ## Local changes
 
-_None yet._
+Each change is the smallest edit that makes the app usable as a local test target.
+
+### Runtime (0.20b)
+
+1. **Dependencies** (`requirements.txt`): Django 4.0.1 → 5.2 LTS, plus current django-htmx, django-widget-tweaks, django-taggit and markdown. The upstream pins don't install on Python 3.12 (widget-tweaks 1.4.12 needs `pkg_resources`), and Django 4.0 and 4.2 are past end of life. Upstream's 33 tests pass unchanged.
+2. **Settings** (`realworld/settings.py`): `DEBUG` is off unless `CONDUIT_DEBUG=1`, so error pages never show code. Local `ALLOWED_HOSTS`, database path from `CONDUIT_DB`, secret key from `CONDUIT_SECRET_KEY` (upstream value as default), `STATICFILES_DIRS`, and the `qa_hooks` app.
+3. **Local assets** (`templates/base.html`, `static/`): htmx 1.6.1 and Alpine 3.7.1 are bundled under `static/vendor/` instead of loaded from unpkg. Their SRI hashes match upstream's `integrity` attributes, and their licence files sit beside them. Upstream's hosted theme (`demo.productionready.io/main.css`, now a 404), Ionicons and Google Fonts are replaced by `static/conduit.css`. Also added `lang="en"`, a viewport meta tag and an inline favicon, so the clean app makes no failing requests.
+4. **Static serving** (`realworld/urls.py`): `/static/` is served by Django with `DEBUG` off.
+5. **Hooks** (new `qa_hooks/`): `GET /health`, `POST /__sut/reset` (unlinked), and a deterministic seed (3 users, 6 articles, comments, follows, favourites) with fixed timestamps.

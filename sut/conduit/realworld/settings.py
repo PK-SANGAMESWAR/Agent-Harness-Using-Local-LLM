@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.0/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,12 +21,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-f35(x7w#1hz7%oejc(t(x8ii7n^%n0pvzsp@x*qtfh8^$3^3j+"
+SECRET_KEY = os.environ.get(
+    "CONDUIT_SECRET_KEY",
+    "django-insecure-f35(x7w#1hz7%oejc(t(x8ii7n^%n0pvzsp@x*qtfh8^$3^3j+",
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# QA-Swarm: off by default so error pages never show code (CONDUIT_DEBUG=1 to opt in).
+DEBUG = os.environ.get("CONDUIT_DEBUG") == "1"
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["127.0.0.1", "localhost", "[::1]", "testserver"]
 
 
 # Application definition
@@ -43,6 +48,7 @@ INSTALLED_APPS = [
     "realworld.accounts",
     "realworld.articles",
     "realworld.comments",
+    "qa_hooks",
 ]
 
 MIDDLEWARE = [
@@ -83,7 +89,7 @@ WSGI_APPLICATION = "realworld.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "NAME": os.environ.get("CONDUIT_DB", BASE_DIR / "db.sqlite3"),
     }
 }
 
@@ -123,6 +129,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/4.0/howto/static-files/
 
 STATIC_URL = "static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field

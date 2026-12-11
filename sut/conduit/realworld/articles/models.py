@@ -8,6 +8,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.models import AnonymousUser
 from django.db import models
 from django.urls import reverse
+from django.utils.html import escape
 from django.utils.text import slugify
 from taggit.managers import TaggableManager
 from taggit.models import Tag
@@ -68,4 +69,5 @@ class Article(models.Model):
         )
 
     def as_markdown(self) -> str:
-        return markdown.markdown(self.content, safe_mode="escape", extensions=["extra"])
+        # QA-Swarm: Markdown 3 dropped safe_mode, so raw HTML passed through (stored XSS).
+        return markdown.markdown(escape(self.content), extensions=["extra"])

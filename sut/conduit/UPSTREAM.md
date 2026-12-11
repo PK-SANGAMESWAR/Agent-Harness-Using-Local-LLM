@@ -20,3 +20,12 @@ Each change is the smallest edit that makes the app usable as a local test targe
 3. **Local assets** (`templates/base.html`, `static/`): htmx 1.6.1 and Alpine 3.7.1 are bundled under `static/vendor/` instead of loaded from unpkg. Their SRI hashes match upstream's `integrity` attributes, and their licence files sit beside them. Upstream's hosted theme (`demo.productionready.io/main.css`, now a 404), Ionicons and Google Fonts are replaced by `static/conduit.css`. Also added `lang="en"`, a viewport meta tag and an inline favicon, so the clean app makes no failing requests.
 4. **Static serving** (`realworld/urls.py`): `/static/` is served by Django with `DEBUG` off.
 5. **Hooks** (new `qa_hooks/`): `GET /health`, `POST /__sut/reset` (unlinked), and a deterministic seed (3 users, 6 articles, comments, follows, favourites) with fixed timestamps.
+
+### Clean baseline matches the RealWorld spec (0.20c)
+
+Without these fixes, agents would correctly report real bugs that aren't in the ground truth, and they'd score as false positives.
+
+6. **Stored XSS** (`realworld/articles/models.py`): `as_markdown` passed `safe_mode="escape"`, which Markdown 3.0 removed, so raw HTML in article bodies reached the page (true with upstream's own Markdown 3.3.6 too). The content is now HTML-escaped before Markdown runs. Side effect: raw-HTML tricks such as `>` blockquotes are shown literally.
+7. **Your Feed** (`realworld/articles/views.py`): showed your own articles. It now shows articles by authors you follow, as the spec intends.
+8. **Favorited Articles tab** (`realworld/accounts/views.py`): showed the profile owner's articles that anyone had favourited. It now shows the articles the profile owner favourited (spec: "author's favorited articles").
+9. **One-way following** (`realworld/accounts/models.py`): the model declared `followers` as a symmetrical self-relation, so following someone made them "follow" you back. The model now says `symmetrical=False, related_name="following"`, which is what migration 0002 already declares, so no migration is needed.

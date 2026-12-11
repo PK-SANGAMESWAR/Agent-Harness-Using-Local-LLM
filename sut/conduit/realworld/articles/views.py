@@ -26,7 +26,7 @@ def home(request: HttpRequest) -> HttpResponse:
     )
 
     if own_feed := request.user.is_authenticated and "own" in request.GET:
-        articles = articles.filter(author=request.user)
+        articles = articles.filter(author__followers=request.user)
 
     if tag := request.GET.get("tag"):
         articles = articles.filter(tags__name__in=[tag])

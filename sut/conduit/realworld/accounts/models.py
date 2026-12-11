@@ -33,7 +33,9 @@ class User(AbstractUser):
     bio: str = models.TextField(blank=True)
     image: str | None = models.URLField(null=True, blank=True)
 
-    followers = models.ManyToManyField("self", blank=True)
+    followers = models.ManyToManyField(
+        "self", blank=True, symmetrical=False, related_name="following"
+    )
 
     EMAIL_FIELD = "email"
     USERNAME_FIELD = "email"

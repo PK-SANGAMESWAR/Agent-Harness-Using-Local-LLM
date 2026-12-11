@@ -20,16 +20,15 @@ def profile(request: HttpRequest, user_id: int) -> HttpResponse:
 
     profile = get_object_or_404(User, pk=user_id)
 
+    favorites = "favorites" in request.GET
+
     articles = (
         Article.objects.select_related("author")
-        .filter(author=profile)
+        .filter(**({"favorites": profile} if favorites else {"author": profile}))
         .with_favorites(request.user)
         .prefetch_related("tags")
         .order_by("-created")
     )
-
-    if favorites := "favorites" in request.GET:
-        articles = articles.filter(num_favorites__gt=0)
 
     return TemplateResponse(
         request,

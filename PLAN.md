@@ -44,7 +44,7 @@ Each phase ends with an exit check. Don't start the next phase until it passes.
 - [x] 0.18 toggles b24–b30 (profile, admin, a11y, visual, performance)
 - [x] 0.19 shoplite docker + compose + coverage.py; `tasks.py sut-up`; hand-written browser smoke against the container
 - [ ] 0.20 conduit: danjac/realworld (MIT, Django + HTMX), copied in at a pinned commit
-  - [ ] 0.20a import upstream verbatim + LICENSE, NOTICE, UPSTREAM.md (pinned commit)
+  - [x] 0.20a import upstream verbatim + LICENSE, NOTICE, UPSTREAM.md (pinned commit)
   - [ ] 0.20b runnable SUT: Django 5.2 LTS pins, env settings (DEBUG off), local htmx/Alpine/CSS, static serving, `/health`, `/__sut/reset`, deterministic seed; upstream's 33 tests still pass
   - [ ] 0.20c clean baseline matches the RealWorld spec: escape raw HTML in articles, Your Feed = followed authors, Favorited tab = articles the profile owner favorited
   - [ ] 0.20d shared toggle core `sut/toggles.py` (ShopLite refactored onto it), Conduit registry + `bug_on()`, eval_bugs for both SUTs

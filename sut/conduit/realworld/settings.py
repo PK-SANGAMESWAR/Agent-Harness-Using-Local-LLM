@@ -11,10 +11,19 @@ https://docs.djangoproject.com/en/4.0/ref/settings/
 """
 
 import os
+import sys
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# QA-Swarm: the shared toggle core lives in <repo>/sut/toggles.py.
+REPO_ROOT = BASE_DIR.parent.parent
+if (REPO_ROOT / "sut" / "toggles.py").exists() and str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+# QA-Swarm: seeded bugs active in this process (none | all | v1 | c01,c02,...).
+BUG_PROFILE = os.environ.get("BUG_PROFILE", "none")
 
 
 # Quick-start development settings - unsuitable for production

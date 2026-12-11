@@ -58,6 +58,7 @@ extend-immutable-calls = ["fastapi.Depends", "fastapi.Form", "fastapi.Query"]
 
 [tool.ruff.lint.per-file-ignores]
 "sut/shoplite/bugs.py" = ["E501"]  # one-line bug descriptions are data
+"sut/conduit/qa_hooks/bugs.py" = ["E501"]
 
 [tool.coverage.paths]
 source = ["sut/", "/app/sut/"]

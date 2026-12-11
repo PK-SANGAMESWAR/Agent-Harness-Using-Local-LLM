@@ -91,3 +91,17 @@ def test_every_bug_has_a_verifying_test():
     source = "".join(p.read_text(encoding="utf-8") for p in tests_dir.glob("test_*.py"))
     missing = [b for b in bugs.BUGS if f'both_ways("{b}")' not in source]
     assert missing == []
+
+
+def test_seed_all_writes_ground_truth_for_every_sut(tmp_path):
+    from scripts.seed_eval_bugs import SUTS, seed_all
+
+    db = tmp_path / "qa.db"
+    init_db(db)
+    counts = seed_all(db)
+    assert set(counts) == {"shoplite", "conduit"}
+    for sut, (_registry, profiles) in SUTS().items():
+        assert counts[sut] == sum(len(ids) for ids in profiles.values())
+    with connect(db) as conn:
+        suts = {r[0] for r in conn.execute("SELECT DISTINCT sut FROM eval_bugs")}
+    assert suts == {s for s, n in counts.items() if n}

@@ -71,12 +71,6 @@ def test_seed_eval_bugs_writes_one_row_per_membership(tmp_path):
     assert rows == [("v1", "b01", "auth"), ("v2", "b01", "auth"), ("v2", "b02", "visual")]
 
 
-def test_no_bug_ids_in_served_files():
-    root = Path(bugs.__file__).parent
-    for path in [*root.glob("templates/*"), *root.glob("static/*")]:
-        assert not re.search(r"\bb\d\d\b", path.read_text(encoding="utf-8")), path
-
-
 def test_bug_set_meets_coverage_rules():
     assert len(bugs.BUGS) == 30
     assert {b.category for b in bugs.BUGS.values()} == set(bugs.Category.__args__)

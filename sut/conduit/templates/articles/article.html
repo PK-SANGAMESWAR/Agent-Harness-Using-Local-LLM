@@ -17,6 +17,18 @@
                     </div>
                     {% include "accounts/_follow_btn.html" with button_id="follow-top" followed=article.author %}
                     &nbsp;&nbsp;
+                    {% if is_author %}
+                        <a class="btn btn-sm btn-outline-secondary" href="{% url 'edit_article' article.id %}">
+                            <i class="ion-edit"></i>&nbsp;Edit Article
+                        </a>
+                        <button class="btn btn-sm btn-outline-danger"
+                            hx-delete="{% url 'delete_article' article.id %}"
+                            hx-confirm="Delete this article?"
+                            hx-push-url="true"
+                            hx-target="body">
+                            <i class="ion-trash-a"></i>&nbsp;Delete Article
+                        </button>
+                    {% endif %}
                     {% include "articles/_favorite_btn.html" with button_id="favorite-top" %}
                 </div>
 
@@ -47,6 +59,18 @@
                     </div>
                     {% include "accounts/_follow_btn.html" with button_id="follow-bottom" followed=article.author %}
                     &nbsp;
+                    {% if is_author %}
+                        <a class="btn btn-sm btn-outline-secondary" href="{% url 'edit_article' article.id %}">
+                            <i class="ion-edit"></i>&nbsp;Edit Article
+                        </a>
+                        <button class="btn btn-sm btn-outline-danger"
+                            hx-delete="{% url 'delete_article' article.id %}"
+                            hx-confirm="Delete this article?"
+                            hx-push-url="true"
+                            hx-target="body">
+                            <i class="ion-trash-a"></i>&nbsp;Delete Article
+                        </button>
+                    {% endif %}
                     {% include "articles/_favorite_btn.html" with button_id="favorite-bottom" %}
                 </div>
             </div>

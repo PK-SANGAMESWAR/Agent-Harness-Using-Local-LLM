@@ -48,7 +48,7 @@ Each phase ends with an exit check. Don't start the next phase until it passes.
   - [x] 0.20b runnable SUT: Django 5.2 LTS pins, env settings (DEBUG off), local htmx/Alpine/CSS, static serving, `/health`, `/__sut/reset`, deterministic seed; upstream's 33 tests still pass
   - [x] 0.20c clean baseline matches the RealWorld spec: escape raw HTML in articles, Your Feed = followed authors, Favorited tab = articles the profile owner favorited
   - [x] 0.20d shared toggle core `sut/toggles.py` (ShopLite refactored onto it), Conduit registry + `bug_on()`, eval_bugs for both SUTs
-  - [ ] 0.20e toggles c01–c10 (at least 3 multi-step), one verifying test each
+  - [x] 0.20e toggles c01–c10 (at least 3 multi-step), one verifying test each
   - [ ] 0.20f ground-truth leak test covers every page and served file of both SUTs
   - [ ] 0.20g Conduit Docker + compose + coverage, `sut-up --sut conduit`, hand-written smoke test against the container
 

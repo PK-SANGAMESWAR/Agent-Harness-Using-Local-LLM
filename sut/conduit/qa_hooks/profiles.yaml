@@ -1,3 +1,1 @@
-# Named BUG_PROFILEs for Conduit. Ground truth for evals: never readable by agents.
-# Every registered bug belongs to at least one profile.
-v1: []
+v1: [c01, c02, c03, c04, c05, c06, c07, c08, c09, c10]

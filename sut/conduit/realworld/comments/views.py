@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from qa_hooks.bugs import bug_on
 from realworld.articles.models import Article
 from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponse
@@ -20,6 +21,8 @@ def add_comment(request: HttpRequest, article_id: int) -> HttpResponse:
 
     if (form := CommentForm(request.POST)).is_valid():
 
+        if bug_on("c05"):
+            form.cleaned_data["content"].encode("latin-1")
         comment = form.save(commit=False)
         comment.author = request.user
         comment.article = article
@@ -78,10 +81,7 @@ def edit_comment(request: HttpRequest, comment_id: int) -> HttpResponse:
 @require_http_methods(["DELETE"])
 @login_required
 def delete_comment(request: HttpRequest, comment_id: int) -> HttpResponse:
-    comment = get_object_or_404(
-        Comment,
-        author=request.user,
-        pk=comment_id,
-    )
+    scope = {} if bug_on("c08") else {"author": request.user}
+    comment = get_object_or_404(Comment, pk=comment_id, **scope)
     comment.delete()
     return HttpResponse()

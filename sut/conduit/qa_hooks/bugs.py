@@ -16,8 +16,28 @@ from sut.toggles import Bug, bug_registry
 
 PROFILES_PATH = Path(__file__).resolve().parent / "profiles.yaml"
 
-# Filled one toggle at a time (add-bug-toggle skill).
-BUGS: dict[str, Bug] = bug_registry()
+BUGS: dict[str, Bug] = bug_registry(
+    Bug(id="c01", category="auth", steps_to_reach=3,
+        description="Any signed-in user sees Edit Article on someone else's article and can save changes to it."),
+    Bug(id="c02", category="validation", steps_to_reach=2,
+        description="Sign-up accepts passwords the listed rules forbid (too short, all digits, too common)."),
+    Bug(id="c03", category="functional", steps_to_reach=1,
+        description="Clicking a Popular Tag still lists every article instead of only those with the tag."),
+    Bug(id="c04", category="persistence", steps_to_reach=4,
+        description="Editing an article saves the text but silently drops any tag changes."),
+    Bug(id="c05", category="error_handling", steps_to_reach=3,
+        description="Posting a comment containing an emoji or other non-Latin-1 character fails with a server error."),
+    Bug(id="c06", category="ui_state", steps_to_reach=2, needs_browser=True,
+        description="After clicking Favorite the counter shows the old number until the page is reloaded."),
+    Bug(id="c07", category="functional", steps_to_reach=2,
+        description="Your Feed lists the signed-in user's own articles instead of those of the authors they follow."),
+    Bug(id="c08", category="auth", steps_to_reach=3,
+        description="Every comment shows a delete icon, and deleting someone else's comment succeeds."),
+    Bug(id="c09", category="performance", steps_to_reach=1,
+        description="The home page takes over three seconds to respond."),
+    Bug(id="c10", category="a11y", steps_to_reach=1, needs_browser=True,
+        description="The comment box has no accessible name for screen readers."),
+)  # fmt: skip
 
 
 def load_profiles(path: Path = PROFILES_PATH) -> dict[str, list[str]]:

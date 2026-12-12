@@ -36,3 +36,22 @@ def test_settings_carry_bug_profile_from_env(conduit_db):
     from django.conf import settings
 
     assert settings.BUG_PROFILE == "none"
+
+
+def test_bug_set_meets_coverage_rules(conduit_db):
+    from qa_hooks import bugs
+
+    assert len(bugs.BUGS) == 10
+    assert sum(b.steps_to_reach >= 3 for b in bugs.BUGS.values()) >= 3
+    assert any(b.needs_browser for b in bugs.BUGS.values())
+
+
+def test_every_bug_has_a_verifying_test(conduit_db):
+    from pathlib import Path
+
+    from qa_hooks import bugs
+
+    source = "".join(
+        p.read_text(encoding="utf-8") for p in (Path(__file__).parent / "bugs").glob("test_*.py")
+    )
+    assert [b for b in bugs.BUGS if f'both_ways("{b}")' not in source] == []

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import time
+
 from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
@@ -7,6 +9,7 @@ from django.template.response import TemplateResponse
 from django.urls import reverse
 from django.views.decorators.http import require_http_methods
 from django_htmx.http import HttpResponseClientRedirect
+from qa_hooks.bugs import bug_on
 from realworld.comments.forms import CommentForm
 from realworld.comments.models import Comment
 from taggit.models import Tag
@@ -26,10 +29,16 @@ def home(request: HttpRequest) -> HttpResponse:
     )
 
     if own_feed := request.user.is_authenticated and "own" in request.GET:
-        articles = articles.filter(author__followers=request.user)
+        if bug_on("c07"):
+            articles = articles.filter(author=request.user)
+        else:
+            articles = articles.filter(author__followers=request.user)
 
-    if tag := request.GET.get("tag"):
+    if (tag := request.GET.get("tag")) and not bug_on("c03"):
         articles = articles.filter(tags__name__in=[tag])
+
+    if bug_on("c09"):
+        time.sleep(3.2)
 
     tags = Tag.objects.all()
 
@@ -68,7 +77,7 @@ def article_detail(request: HttpRequest, article_id: int, slug: str) -> HttpResp
     if request.user.is_authenticated:
         context.update(
             {
-                "is_author": article.author == request.user,
+                "is_author": bug_on("c01") or article.author == request.user,
                 "comment_form": CommentForm(),
             }
         )
@@ -105,7 +114,8 @@ def create_article(request: HttpRequest) -> HttpResponse:
 @login_required
 def edit_article(request: HttpRequest, article_id: int) -> HttpResponse:
 
-    article = get_object_or_404(Article, pk=article_id, author=request.user)
+    scope = {} if bug_on("c01") else {"author": request.user}
+    article = get_object_or_404(Article, pk=article_id, **scope)
 
     if request.method == "GET":
 
@@ -119,7 +129,11 @@ def edit_article(request: HttpRequest, article_id: int) -> HttpResponse:
         )
 
     if (form := ArticleForm(request.POST, instance=article)).is_valid():
-        form.save()
+        if bug_on("c04"):
+            form.save(commit=False)
+            article.save()  # tags live in form.save_m2m(), which is never called
+        else:
+            form.save()
         return HttpResponseClientRedirect(article.get_absolute_url())
 
     return TemplateResponse(
@@ -156,6 +170,7 @@ def favorite(request: HttpRequest, article_id: int) -> HttpResponse:
         article.favorites.remove(request.user)
         is_favorite = False
     else:
+        count_before = article.favorites.count()
         article.favorites.add(request.user)
         is_favorite = True
 
@@ -165,7 +180,7 @@ def favorite(request: HttpRequest, article_id: int) -> HttpResponse:
         {
             "article": article,
             "is_favorite": is_favorite,
-            "num_favorites": article.favorites.count(),
+            "num_favorites": count_before if bug_on("c06") and is_favorite else article.favorites.count(),
             "is_action": True,
             "is_detail": False
             if request.htmx.target == f"favorite-{article.id}"

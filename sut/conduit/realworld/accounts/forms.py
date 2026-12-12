@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib.auth import get_user_model, password_validation
+from qa_hooks.bugs import bug_on
 
 User = get_user_model()
 
@@ -16,6 +17,12 @@ class UserCreationForm(forms.ModelForm):
     class Meta:
         model = User
         fields = ["email", "name"]
+
+    def clean_password(self) -> str:
+        password = self.cleaned_data["password"]
+        if not bug_on("c02"):
+            password_validation.validate_password(password)
+        return password
 
     def save(self, commit: bool = True) -> User:
         user = super().save(commit=False)

@@ -23,10 +23,10 @@
                         {% csrf_token %}
                         {% with WIDGET_CLASS="form-control form-control-lg" %}
                             <fieldset class="form-group">
-                                {% render_field form.username placeholder="Email" class+=WIDGET_CLASS %}
+                                {% render_field form.username aria-label="Email" placeholder="Email" class+=WIDGET_CLASS %}
                             </fieldset>
                             <fieldset class="form-group">
-                                {% render_field form.password placeholder="Password" class+=WIDGET_CLASS %}
+                                {% render_field form.password aria-label="Password" placeholder="Password" class+=WIDGET_CLASS %}
                             </fieldset>
                         {% endwith %}
                         <button class="btn btn-lg btn-primary pull-xs-right">

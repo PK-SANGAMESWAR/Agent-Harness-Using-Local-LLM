@@ -1,0 +1,77 @@
+{% spaceless %}
+    <!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="utf-8">
+            <meta name="htmx-config" content='{"historyCacheSize": 0, "refreshOnHistoryMiss": false}'>
+
+            <title>Conduit</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <link rel="icon" href="data:,">
+            {% load static %}
+            <!-- QA-Swarm: all assets served locally (the SUT origin is the only origin allowed) -->
+            <link rel="stylesheet" href="{% static 'conduit.css' %}">
+            <script src="{% static 'vendor/htmx-1.6.1.min.js' %}"
+                integrity="sha384-tvG/2mnCFmGQzYC1Oh3qxQ7CkQ9kMzYjWZSNtrRZygHPDDqottzEJsqS4oUVodhW"></script>
+            <script src="{% static 'vendor/alpine-3.7.1.min.js' %}"
+                defer
+                integrity="sha384-KLv/Yaw8nAj6OXX6AvVFEt1FNRHrfBHziZ2JzPhgO9OilYrn6JLfCR4dZzaaQCA5"></script>
+
+        </head>
+        <body hx-boost="true">
+            <nav class="navbar navbar-light">
+                <div class="container">
+
+                    <a class="navbar-brand" href="{% url 'home' %}">conduit</a>
+
+                    {% with url_name=request.resolver_match.url_name %}
+                        <ul class="nav navbar-nav pull-xs-right">
+                            <li class="nav-item">
+                                <a class="nav-link{% if url_name == 'home' %} active{% endif %}" href="{% url 'home' %}">Home</a>
+                            </li>
+                            <li class="nav-item{% if url_name == 'create_article' %} active{% endif %}">
+                                <a class="nav-link" href="{% url 'create_article' %}">
+                                    <i class="ion-compose"></i>&nbsp;New Article
+                                </a>
+                            </li>
+                            {% if user.is_authenticated %}
+                                <li class="nav-item{% if url_name == 'settings' %} active{% endif %}">
+                                    <a class="nav-link" href="{% url 'settings' %}">
+                                        <i class="ion-gear-a"></i>&nbsp;Settings
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                        href="javascript:void(0)"
+                                        hx-post="{% url 'logout'%}"
+                                        hx-target="body"
+                                        hx-push-url="true"
+                                        hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+                                        Sign Out
+                                    </a>
+                                </li>
+                            {% else %}
+                                <li class="nav-item{% if url_name == 'login' %} active{% endif %}">
+                                    <a class="nav-link" href="{% url 'login' %}">Sign in</a>
+                                </li>
+                                <li class="nav-item{% if url_name == 'register' %} active{% endif %}">
+                                    <a class="nav-link" href="{% url 'register' %}">Sign up</a>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    {% endwith %}
+                </div>
+            </nav>
+            {% block content %}{% endblock %}
+            <footer>
+                <div class="container">
+                    <a href="/" class="logo-font">conduit</a>
+                    <span class="attribution">
+                        An interactive learning project from <a href="https://thinkster.io">Thinkster</a>. Code &amp; design licensed under MIT.
+                    </span>
+                </div>
+            </footer>
+        </body>
+    </html>
+{% endspaceless %}

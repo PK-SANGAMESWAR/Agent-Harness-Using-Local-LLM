@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %} · Admin{% endblock %}
+{% block content %}
+<h1>{% if action.endswith("/new") %}Add product{% else %}Edit product{% endif %}</h1>
+{% include "_errors.html" %}
+<form class="stack" method="post" action="{{ action }}" novalidate>
+  <label for="name">Name
+    <input id="name" name="name" value="{{ form.name }}">
+  </label>
+  <label for="category">Category
+    <select id="category" name="category">
+      <option value="">Choose…</option>
+      {% for c in categories %}<option value="{{ c }}" {% if c == form.category %}selected{% endif %}>{{ c | capitalize }}</option>{% endfor %}
+    </select>
+  </label>
+  <label for="price">Price ($)
+    <input id="price" name="price" inputmode="decimal" value="{{ form.price }}">
+  </label>
+  <label for="stock">Stock
+    <input id="stock" name="stock" inputmode="numeric" value="{{ form.stock }}">
+  </label>
+  <label for="description">Description
+    <textarea id="description" name="description" rows="3">{{ form.description }}</textarea>
+  </label>
+  <button type="submit">Save product</button>
+</form>
+<p><a href="/admin/products">Back to products</a></p>
+{% endblock %}

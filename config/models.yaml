@@ -1,0 +1,25 @@
+# Model aliases served by the gateway (ARCHITECTURE §2). Agents only ever name an alias.
+# Hardware: RTX 4050 6 GB VRAM, 24 GB RAM. See docs/benchmarks.md.
+ollama_url: http://127.0.0.1:11434
+keep_alive: 30m
+
+aliases:
+  qa/fast:
+    model: llama3.2:3b
+    requires: [tools]
+  qa/reason:
+    model: qwen2.5:7b
+    requires: [tools]
+    fallback: [qa/fast]
+  qa/code:
+    model: qwen2.5-coder:7b
+    fallback: [qa/reason]
+  qa/embed:
+    model: nomic-embed-text
+    requires: [embedding]
+  qa/vision:
+    model: gemma3:4b
+    requires: [vision]
+    optional: true
+  qa/vote:
+    members: [qa/reason, qa/code, qa/fast]

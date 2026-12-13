@@ -1,0 +1,12 @@
+Conduit system under test for QA-Swarm.
+
+This directory is a copy of https://github.com/danjac/realworld
+at commit 1498a120fe5c60a8e576388105cee4629ab1342f (2022-02-06),
+Copyright (c) 2022 Dan Jacob, licensed under the MIT License (see LICENSE).
+
+It has been modified for use as a test target with seeded bugs.
+UPSTREAM.md lists every local change.
+
+Bundled third-party files (static/vendor/), unmodified:
+- htmx 1.6.1, Copyright (c) 2020 Big Sky Software, BSD 2-Clause License
+- Alpine.js 3.7.1, Copyright (c) 2019-2021 Caleb Porzio and contributors, MIT License

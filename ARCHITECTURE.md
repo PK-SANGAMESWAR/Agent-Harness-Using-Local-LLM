@@ -2,7 +2,7 @@
 
 An autonomous web QA agent swarm. Give it a URL. It explores the web app, builds a model of the app, plans tests, writes and runs Playwright end-to-end (E2E) tests, separates product bugs from test bugs, verifies each bug, and files reports. Everything runs locally.
 
-**Stack:** LangGraph (orchestration) · Ollama behind one gateway (models) · Playwright + Chromium (browser) · MCP (tools, own and third-party) · SQLite (state) · InsightMemory (long-term memory) · Hermes Agent (chat front door).
+**Stack:** LangGraph (orchestration) · Ollama behind one gateway (models) · Playwright + Chromium (browser) · MCP (tools, own and third-party) · SQLite (state) · Hindsight (long-term memory) · Hermes Agent (chat front door).
 
 **Outputs per run:** verified bug reports, a regression test suite you can keep, and a coverage report.
 
@@ -26,7 +26,7 @@ Hermes Agent / Claude Code ──MCP──► qa-swarm-mcp (start_run, status, a
                            oracles)       coverage)     (gated)
                                           │
   SQLite: qa.db (app model, tests, results, bugs, traces)   checkpoints.db (LangGraph)
-  InsightMemory: app knowledge, flaky areas, false-positive patterns, bug signatures
+  Hindsight: app knowledge, flaky areas, false-positive patterns, bug signatures
                                           │ all LLM calls
                                           ▼
   Model gateway /v1 → Ollama: fast | reason | code | embed | (vision, optional)
@@ -310,7 +310,7 @@ Exact Playwright MCP tool names come from its README and are validated at startu
 
 ## 10. Memory (`memory/`)
 
-There is one `MemoryStore` protocol with two implementations: an `InsightMemoryStore` adapter (check its current API in the docs) and a `SqliteVecStore` fallback.
+There is one `MemoryStore` protocol with two implementations: a `HindsightStore` adapter (check its current API in the docs) and a `SqliteVecStore` fallback.
 
 **Written after critic decisions only:**
 - App knowledge: auth recipe, critical flows, test-data recipes.

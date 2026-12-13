@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-QA-Swarm: a local LangGraph agent swarm. Give it a URL and it explores the web app, plans and writes Playwright E2E tests, runs them, separates product bugs from test bugs, verifies each bug, and files reports. Ollama models sit behind one gateway, state is in SQLite, long-term memory is InsightMemory, and Hermes Agent is the front door via MCP.
+QA-Swarm: a local LangGraph agent swarm. Give it a URL and it explores the web app, plans and writes Playwright E2E tests, runs them, separates product bugs from test bugs, verifies each bug, and files reports. Ollama models sit behind one gateway, state is in SQLite, long-term memory is Hindsight, and Hermes Agent is the front door via MCP.
 
 Read `ARCHITECTURE.md` before changing structure. `PLAN.md` holds the phases: work only on the current phase (the first one with unchecked boxes) unless asked.
 
@@ -26,7 +26,7 @@ testplan/     validate (6 rules), templates
 triage/       classify
 oracles/      console, network, a11y, visual, invariants
 runner/       sandboxed pytest-playwright runs, trace_parser
-memory/       MemoryStore, sqlite_vec_store, insight_store
+memory/       MemoryStore, sqlite_vec_store, hindsight_store
 sut/          shoplite/ (own app + bug toggles), conduit/, docker compose
 evals/        run_eval, matcher, metrics
 db/           schema.sql
@@ -65,7 +65,7 @@ uv run tasks.py sut-coverage  # stop SUTs, combine and report backend coverage
 7. **Prompts live in `agents/prompts/*.md`.** Changing a prompt means rerunning the dev eval and recording the delta in `docs/results.md`.
 8. **Tools are implemented once** in Python and exposed as both a LangChain tool and a FastMCP tool. They're deterministic, output is capped at 4 KB, and each has unit tests. Each agent gets at most 8 tools.
 9. **All state is in SQLite** (`data/qa.db`, `data/checkpoints.db`). A run resumes after a crash.
-10. **Memory goes only through `MemoryStore`.** InsightMemory-specific code stays in `memory/insight_store.py`.
+10. **Memory goes only through `MemoryStore`.** Hindsight-specific code stays in `memory/hindsight_store.py`.
 11. Async everywhere in gateway, graph and runner. No blocking calls in the event loop.
 
 ## Conventions
@@ -82,7 +82,7 @@ uv run tasks.py sut-coverage  # stop SUTs, combine and report backend coverage
 
 ## Gotchas
 
-- Third-party APIs drift. Use the `api-checker` agent to confirm Playwright MCP flags, the LangGraph and LangChain MCP client, FastMCP and InsightMemory before coding against them. Findings go in `docs/api-notes.md`.
+- Third-party APIs drift. Use the `api-checker` agent to confirm Playwright MCP flags, the LangGraph and LangChain MCP client, FastMCP and Hindsight before coding against them. Findings go in `docs/api-notes.md`.
 - Ollama model swaps cost seconds. Keep `OLLAMA_MAX_LOADED_MODELS=2` and group dispatch by alias.
 - Cache only `temperature=0` requests.
 - SQLite: one connection per coroutine, WAL, short transactions.

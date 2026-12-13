@@ -13,7 +13,7 @@ A **function** is the smallest slice that has observable behaviour and a test th
 
 1. Find the current phase: the first one in `PLAN.md` with unchecked boxes. Make sure you're on branch `phase-<n>`, and create it from `main` if it doesn't exist.
 2. If the phase has no **Breakdown** list yet, write one under it. List the functions in build order, each as `- [ ] <n>.<k> <function>: <what the test proves>`. Order them so each one stands on finished ones. Commit with `plan: break down phase <n>`.
-3. If a function touches a third-party API (Playwright MCP, LangGraph, LangChain MCP, FastMCP, InsightMemory, Ollama), check `docs/api-notes.md`. If it's not covered there, dispatch the `api-checker` agent first.
+3. If a function touches a third-party API (Playwright MCP, LangGraph, LangChain MCP, FastMCP, Hindsight, Ollama), check `docs/api-notes.md`. If it's not covered there, dispatch the `api-checker` agent first.
 
 Done when the breakdown exists and the next unchecked function is chosen.
 

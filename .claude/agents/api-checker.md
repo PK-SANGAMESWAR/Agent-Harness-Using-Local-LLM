@@ -1,6 +1,6 @@
 ---
 name: api-checker
-description: Confirms the current API of a third-party dependency (Playwright MCP flags and tool names, LangGraph, the LangChain MCP client, FastMCP, InsightMemory, Ollama, pytest-playwright) from primary sources, and records it in docs/api-notes.md. Use before writing code against any of these.
+description: Confirms the current API of a third-party dependency (Playwright MCP flags and tool names, LangGraph, the LangChain MCP client, FastMCP, Hindsight, Ollama, pytest-playwright) from primary sources, and records it in docs/api-notes.md. Use before writing code against any of these.
 tools: Read, Write, Edit, Grep, Glob, Bash, WebFetch, WebSearch
 model: sonnet
 ---

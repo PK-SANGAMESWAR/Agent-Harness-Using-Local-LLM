@@ -117,7 +117,7 @@ Each phase ends with an exit check. Don't start the next phase until it passes.
 
 ## Phase 7 — Memory + regression mode (3–4 days)
 
-- [ ] `MemoryStore`; `SqliteVecStore`, then `InsightMemoryStore` adapter
+- [ ] `MemoryStore`; `SqliteVecStore`, then `HindsightStore` adapter
 - [ ] `remember` node: app knowledge, flaky areas, false-positive patterns, signatures
 - [ ] Regression mode: load model, re-fingerprint, explore only changed/new states, rerun kept suite first
 - [ ] Eval: run v1 → run v2 with and without memory

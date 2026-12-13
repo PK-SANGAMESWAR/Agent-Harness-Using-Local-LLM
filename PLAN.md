@@ -17,7 +17,7 @@ Each phase ends with an exit check. Don't start the next phase until it passes.
 - [x] Ollama + models: fast, reason (**tool-capable**), code, embed; record RAM/VRAM usage
 - [x] **ShopLite** (FastAPI + Jinja): auth, catalogue, search, cart, checkout, profile, admin; `data-testid` on key elements in roughly half the pages (so locator quality varies)
 - [x] 30 bug toggles via `BUG_PROFILE=b01,b07,...`; `eval_bugs` table filled; v1 and v2 profiles for regression
-- [ ] RealWorld Conduit implementation in Docker + 10 seeded bugs
+- [x] RealWorld Conduit implementation in Docker + 10 seeded bugs
 - [x] `sut/` docker compose; backend coverage via coverage.py
 
 **Exit:** `uv run tasks.py sut-up --profile none` passes a hand-written smoke test; each toggle verified by one hand-written test.
@@ -43,14 +43,14 @@ Each phase ends with an exit check. Don't start the next phase until it passes.
 - [x] 0.17 toggles b18–b23 (checkout, multi-step)
 - [x] 0.18 toggles b24–b30 (profile, admin, a11y, visual, performance)
 - [x] 0.19 shoplite docker + compose + coverage.py; `tasks.py sut-up`; hand-written browser smoke against the container
-- [ ] 0.20 conduit: danjac/realworld (MIT, Django + HTMX), copied in at a pinned commit
+- [x] 0.20 conduit: danjac/realworld (MIT, Django + HTMX), copied in at a pinned commit
   - [x] 0.20a import upstream verbatim + LICENSE, NOTICE, UPSTREAM.md (pinned commit)
   - [x] 0.20b runnable SUT: Django 5.2 LTS pins, env settings (DEBUG off), local htmx/Alpine/CSS, static serving, `/health`, `/__sut/reset`, deterministic seed; upstream's 33 tests still pass
   - [x] 0.20c clean baseline matches the RealWorld spec: escape raw HTML in articles, Your Feed = followed authors, Favorited tab = articles the profile owner favorited
   - [x] 0.20d shared toggle core `sut/toggles.py` (ShopLite refactored onto it), Conduit registry + `bug_on()`, eval_bugs for both SUTs
   - [x] 0.20e toggles c01–c10 (at least 3 multi-step), one verifying test each
   - [x] 0.20f ground-truth leak test covers every page and served file of both SUTs
-  - [ ] 0.20g Conduit Docker + compose + coverage, `sut-up --sut conduit`, hand-written smoke test against the container
+  - [x] 0.20g Conduit Docker + compose + coverage, `sut-up --sut conduit`, hand-written smoke test against the container
 
 ## Phase 1 — Model gateway (3 days)
 

@@ -12,3 +12,15 @@ services:
     volumes:
       - ../data/coverage:/coverage
     stop_grace_period: 15s
+  conduit:
+    build:
+      context: ..
+      dockerfile: sut/conduit/Dockerfile
+    image: qa-swarm/conduit:dev
+    environment:
+      BUG_PROFILE: ${CONDUIT_BUG_PROFILE:-none}
+    ports:
+      - "127.0.0.1:8200:8000"
+    volumes:
+      - ../data/coverage:/coverage
+    stop_grace_period: 15s

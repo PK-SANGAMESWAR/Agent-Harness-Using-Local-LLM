@@ -39,3 +39,20 @@ def test_sut_up_builds_starts_and_waits_for_health():
 def test_sut_profile_option_becomes_bug_profile_env():
     assert tasks.sut_env(["--profile", "v1"]) == ({"BUG_PROFILE": "v1"}, [])
     assert tasks.sut_env([]) == ({"BUG_PROFILE": "none"}, [])
+
+
+def test_sut_option_selects_service_profile_variable_and_health_url():
+    assert tasks.sut_name(["--sut", "conduit"]) == "conduit"
+    assert tasks.sut_name([]) == "shoplite"
+    assert tasks.sut_env(["--sut", "conduit", "--profile", "v1"]) == (
+        {"CONDUIT_BUG_PROFILE": "v1"},
+        [],
+    )
+    steps = tasks.sut_up_steps("conduit")
+    assert steps[0][-1] == "conduit" and "up" in steps[0]
+    assert steps[1][1:3] == ["scripts/wait_http.py", "http://127.0.0.1:8200/health"]
+
+
+def test_unknown_sut_is_rejected():
+    with pytest.raises(SystemExit):
+        tasks.sut_name(["--sut", "nope"])

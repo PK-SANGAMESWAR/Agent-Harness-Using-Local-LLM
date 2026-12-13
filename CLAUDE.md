@@ -49,6 +49,9 @@ uv run tasks.py test-live     # needs gateway + Ollama
 uv run tasks.py lint          # ruff check + ruff format --check
 uv run tasks.py check         # test + lint: the green bar for dev-loop
 uv run tasks.py sut-up --profile none   # start ShopLite (BUG_PROFILE)
+uv run tasks.py sut-up --sut conduit --profile none   # start Conduit (:8200); ShopLite is :8100
+uv run tasks.py test-sut      # hand-written smoke journeys against the running container
+uv run tasks.py sut-coverage  # stop SUTs, combine and report backend coverage
 ```
 
 ## Rules
